@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>System Error</title>
+
+<style>
+body {
+  background: black;
+  color: lime;
+  font-family: monospace;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  color: red;
+  font-size: 30px;
+  animation: blink 0.4s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+#log {
+  margin-top: 20px;
+}
+
+/* CRASH */
+.crash, .lock, .sms, .popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* crash */
+.crash {
+  background: black;
+  color: white;
+  z-index: 10;
+}
+
+/* lock */
+.lock {
+  background: #000;
+  color: white;
+  z-index: 20;
+}
+
+/* sms */
+.sms {
+  background: rgba(0,0,0,0.7);
+  z-index: 30;
+}
+
+.sms-box {
+  background: white;
+  color: black;
+  padding: 20px;
+  width: 250px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* popup */
+.popup {
+  background: white;
+  color: black;
+  z-index: 40;
+  padding: 20px;
+}
+
+.time {
+  font-size: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚠ SYSTEM COMPROMISED ⚠</h1>
+<div id="log"></div>
+
+<div class="crash" id="crash">
+  📱 SYSTEM CRASHED
+</div>
+
+<div class="lock" id="lock">
+  <div class="time" id="time">00:00</div>
+  <div>Zablokowano urządzenie</div>
+</div>
+
+<div class="sms" id="sms">
+  <div class="sms-box">
+    <b>SMS: hacker483</b><br><br>
+    „Twoje urządzenie zostało przejęte.”
+    <br><br>
+    <button onclick="document.getElementById('sms').style.display='none'">OK</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  😎 SPOKO — TO BYŁ PRANK
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+let log = document.getElementById("log");
+
+let messages = [
+"Ładowanie systemu...",
+"Skanowanie plików...",
+"Znaleziono procesy...",
+"Próba dostępu...",
+"⚠ SYSTEM NIESTABILNY ⚠"
+];
+
+let i = 0;
+
+function startLog(){
+  if(i < messages.length){
+    log.innerHTML += messages[i] + "<br>";
+    i++;
+    setTimeout(startLog, 1000);
+  }
+}
+
+startLog();
+
+// CRASH
+setTimeout(() => {
+  document.getElementById("crash").style.display = "flex";
+}, 5000);
+
+// LOCK
+setTimeout(() => {
+  document.getElementById("crash").style.display = "none";
+  document.getElementById("lock").style.display = "flex";
+  updateTime();
+}, 8000);
+
+// SMS
+setTimeout(() => {
+  document.getElementById("sms").style.display = "flex";
+}, 10000);
+
+// PRANK END (1 minuta)
+setTimeout(() => {
+  document.getElementById("lock").style.display = "none";
+  document.getElementById("popup").style.display = "flex";
+}, 60000);
+
+function updateTime(){
+  let d = new Date();
+  document.getElementById("time").innerText =
+    String(d.getHours()).padStart(2,'0') + ":" +
+    String(d.getMinutes()).padStart(2,'0');
+
+  setTimeout(updateTime, 1000);
+}
+
+});
+</script>
+
+</body>
+</html>
